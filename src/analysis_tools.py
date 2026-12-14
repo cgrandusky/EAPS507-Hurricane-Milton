@@ -15,7 +15,7 @@ def load_era5(file_path):
     if "netcdf4" in xr.backends.list_engines() or "h5netcdf" in xr.backends.list_engines():
         return xr.open_dataset(file_path)
 
-    # backup method if NetCDF backend is unavailable
+    # backup (if NetCDF backend is unavailable, its happened to me before, not again)
     import h5py
 
     dimensions = ("valid_time", "pressure_level", "latitude", "longitude")
@@ -58,7 +58,7 @@ def read_hurdat(file_path, storm_id):
     with open(file_path, "r") as file:
         lines = file.readlines()
 
-    # find hurricane using storm ID
+    # find hurricane (using storm ID)
     for i in range(len(lines)):
 
         header = lines[i].split(",")
@@ -165,7 +165,7 @@ def calculate_wind_shear(u_200, v_200, u_850, v_850):
 def distance_from_center(latitude, longitude, center_lat, center_lon):
     """Calculates distance from hurricane center in km."""
 
-    # convert degrees to radians
+    # degrees to radians
     lat = np.deg2rad(latitude)
     lon = np.deg2rad(longitude)
 
